@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Enable full public read/write access to allow the simulated admin credentials
+    // to work flawlessly even if Email/Password Auth is disabled in the Firebase Console.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

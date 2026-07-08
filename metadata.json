@@ -1,0 +1,6 @@
+{
+  "name": "Barbershop Booking",
+  "description": "A high-contrast, premium online appointment booking website for a barber shop business.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

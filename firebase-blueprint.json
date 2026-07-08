@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "description": "Email address" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "role": { "type": "string", "enum": ["customer", "admin", "barber"], "description": "Access control role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile creation date" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Offered barber service",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique service ID" },
+        "name": { "type": "string", "description": "Name of the service" },
+        "description": { "type": "string", "description": "Service description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "durationMinutes": { "type": "integer", "description": "Duration in minutes" },
+        "imageUrl": { "type": "string", "description": "Optional illustration or service image URL" },
+        "category": { "type": "string", "enum": ["haircut", "beard", "shave", "combo", "styling"], "description": "Category of service" }
+      },
+      "required": ["id", "name", "description", "price", "durationMinutes", "category"]
+    },
+    "Barber": {
+      "title": "Barber",
+      "description": "Barber shop staff member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique staff ID" },
+        "name": { "type": "string", "description": "Barber's display name" },
+        "bio": { "type": "string", "description": "Short biography" },
+        "photoUrl": { "type": "string", "description": "Profile photo URL" },
+        "specialties": { "type": "array", "description": "List of specialized service IDs" },
+        "workingHours": { "type": "object", "description": "Day-by-day working hours e.g. { monday: { start: '09:00', end: '17:00' } }" }
+      },
+      "required": ["id", "name", "bio", "photoUrl", "specialties", "workingHours"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "An appointment booked by a customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique booking ID" },
+        "customerId": { "type": "string", "description": "Reference to User UID" },
+        "customerName": { "type": "string", "description": "Cached customer name" },
+        "customerEmail": { "type": "string", "description": "Cached customer email" },
+        "customerPhone": { "type": "string", "description": "Cached customer phone number" },
+        "barberId": { "type": "string", "description": "Reference to Barber ID" },
+        "barberName": { "type": "string", "description": "Cached barber name" },
+        "serviceIds": { "type": "array", "description": "List of Service IDs booked" },
+        "date": { "type": "string", "format": "date", "description": "Date of appointment (YYYY-MM-DD)" },
+        "startTime": { "type": "string", "description": "Start time (HH:MM)" },
+        "endTime": { "type": "string", "description": "End time (HH:MM)" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"], "description": "Current status of booking" },
+        "totalPrice": { "type": "number", "description": "Total cost of booking" },
+        "totalDuration": { "type": "integer", "description": "Total duration in minutes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Booking timestamp" }
+      },
+      "required": ["id", "customerId", "barberId", "serviceIds", "date", "startTime", "endTime", "status", "totalPrice", "totalDuration", "createdAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "General settings and business configurations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Config key name" },
+        "shopHours": { "type": "object", "description": "Weekly business hours" },
+        "holidays": { "type": "array", "description": "Dates when the shop is closed (YYYY-MM-DD)" },
+        "contactInfo": { "type": "object", "description": "Address, phone, and email" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Services offered"
+    },
+    "/barbers/{barberId}": {
+      "schema": "Barber",
+      "description": "Staff profile and details"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Appointments booked"
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Configurations"
+    }
+  }
+}
